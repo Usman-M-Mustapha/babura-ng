@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babura-NG - Setup Complete</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 50px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .status-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .status-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .status-icon.ready {
+            background: #51cf66;
+        }
+
+        .status-icon.warning {
+            background: #ffa500;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f4ff;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .steps {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .steps h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .step {
+            color: #856404;
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .step:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+        }
+
+        .urls {
+            background: #e7f5ff;
+            border-left: 4px solid #0080ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .urls h3 {
+            color: #0080ff;
+            margin-bottom: 15px;
+        }
+
+        .url-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 8px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+        .url-label {
+            color: #0080ff;
+            font-weight: bold;
+            min-width: 120px;
+        }
+
+        .url-value {
+            color: #333;
+            flex: 1;
+            margin-left: 15px;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: #0080ff;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .copy-btn:hover {
+            background: #0066cc;
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+            .url-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .url-value {
+                margin-left: 0;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🏢</div>
+            <h1>Babura-NG</h1>
+            <p class="subtitle">Enterprise Management System - Setup Complete!</p>
+        </div>
+
+        <div class="status-box">
+            <div class="status-item">
+                <span class="status-icon ready">✓</span>
+                <span><strong>Frontend:</strong> Ready on localhost</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon warning">!</span>
+                <span><strong>Backend:</strong> Run 'npm run dev' in terminal</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon warning">!</span>
+                <span><strong>MongoDB:</strong> Configure in backend/.env</span>
+            </div>
+        </div>
+
+        <div class="urls">
+            <h3>📍 Access Your Application</h3>
+            <div class="url-item">
+                <span class="url-label">Main App:</span>
+                <span class="url-value">http://localhost/babura-ng</span>
+                <button class="copy-btn" onclick="copyToClipboard('http://localhost/babura-ng')">Copy</button>
+            </div>
+            <div class="url-item">
+                <span class="url-label">Backend API:</span>
+                <span class="url-value">http://localhost:5000/api</span>
+                <button class="copy-btn" onclick="copyToClipboard('http://localhost:5000/api')">Copy</button>
+            </div>
+            <div class="url-item">
+                <span class="url-label">Digital Clock:</span>
+                <span class="url-value">http://localhost/babura-ng/tools/digital-clock.html</span>
+                <button class="copy-btn" onclick="copyToClipboard('http://localhost/babura-ng/tools/digital-clock.html')">Copy</button>
+            </div>
+        </div>
+
+        <div class="steps">
+            <h3>🚀 Next Steps to Start</h3>
+            <div class="step">1. Edit <strong>backend/.env</strong> - Add your MongoDB URI</div>
+            <div class="step">2. Open Command Prompt in <strong>backend</strong> folder</div>
+            <div class="step">3. Run command: <strong>npm run dev</strong></div>
+            <div class="step">4. Open browser: <strong>http://localhost/babura-ng</strong></div>
+            <div class="step">5. Create account or login</div>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" onclick="openApp()">
+                🚀 Open Application
+            </button>
+            <button class="btn btn-secondary" onclick="openDocs()">
+                📖 View Documentation
+            </button>
+        </div>
+
+        <div style="background: #ffe7e7; border-left: 4px solid #ff6b6b; padding: 20px; border-radius: 8px; margin: 30px 0;">
+            <h3 style="color: #c92a2a; margin-bottom: 10px;">⚠️ Important: Start Backend First!</h3>
+            <p style="color: #c92a2a; font-size: 13px; line-height: 1.6;">
+                Before accessing the app, you MUST start the backend server:<br><br>
+                <strong style="font-family: 'Courier New', monospace;">cd backend</strong><br>
+                <strong style="font-family: 'Courier New', monospace;">npm run dev</strong><br><br>
+                Keep this terminal open while using the app!
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>Babura-NG © 2024 | Ready to use on localhost | Keep backend terminal open</p>
+        </div>
+    </div>
+
+    <script>
+        function openApp() {
+            fetch('http://localhost:5000/api/auth/register', {
+                method: 'OPTIONS'
+            })
+            .then(() => {
+                window.location.href = './index.html';
+            })
+            .catch(() => {
+                alert('❌ Backend is not running!\n\nPlease open a terminal and run:\ncd backend\nnpm run dev\n\nThen try again.');
+            });
+        }
+
+        function openDocs() {
+            window.location.href = './README.md';
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copied: ' + text);
+            });
+        }
+
+        // Check backend on load
+        window.addEventListener('load', () => {
+            fetch('http://localhost:5000/api/auth/register', {
+                method: 'OPTIONS'
+            })
+            .then(() => {
+                console.log('✓ Backend is running');
+            })
+            .catch(() => {
+                console.log('✗ Backend is not running');
+            });
+        });
+    </script>
+</body>
+</html>
