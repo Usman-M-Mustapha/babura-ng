@@ -1,0 +1,36 @@
+{
+  "name": "Babura-NG",
+  "version": "1.0.0",
+  "description": "Enterprise Management System",
+  "author": "Usman M. Mustapha",
+  "frontend": {
+    "url": "http://localhost/babura-ng",
+    "port": "Apache (htdocs)"
+  },
+  "backend": {
+    "url": "http://localhost:5000/api",
+    "port": 5000,
+    "status": "Must be running separately"
+  },
+  "database": {
+    "type": "MongoDB",
+    "connection": "See backend/.env"
+  },
+  "features": [
+    "User Authentication",
+    "Transaction Management",
+    "Loan Management",
+    "Terminal Management",
+    "Service Management",
+    "Admin Dashboard",
+    "User Dashboard",
+    "Reports & Analytics"
+  ],
+  "setup_steps": [
+    "1. Start Backend: cd backend && npm run dev",
+    "2. Backend will run on http://localhost:5000",
+    "3. Frontend is in htdocs at http://localhost/babura-ng",
+    "4. Open index.html to see this welcome page",
+    "5. Click 'Launch App' to access the application"
+  ]
+}
